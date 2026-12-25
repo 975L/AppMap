@@ -1,6 +1,6 @@
 import type { StyleSpecification } from "@maplibre/maplibre-react-native";
 
-import { fromWorld, type Place, toWorld } from "./mercator.ts";
+import { type Bounds, fromWorld, type Place, toWorld } from "./mercator.ts";
 
 // The maps places are shown on: today's, or an old one of France
 export const grounds = ["now", "etatmajor", "cassini"] as const;
@@ -129,6 +129,7 @@ export function withOldMap(style: StyleSpecification, ground: OldGround): StyleS
   const layers = areas.map(([left, top, right, bottom], rank) => {
     const [west, north] = tileCorner(left, top);
     const [east, south] = tileCorner(right + 1, bottom + 1);
+    const bounds: Bounds = [west, south, east, north];
 
     return {
       id: `old-map-${rank}`,
@@ -138,7 +139,7 @@ export function withOldMap(style: StyleSpecification, ground: OldGround): StyleS
         tileSize: 256,
         minzoom: coverageZoom,
         maxzoom,
-        bounds: [west, south, east, north] as [number, number, number, number],
+        bounds,
       },
     };
   });
@@ -148,12 +149,12 @@ export function withOldMap(style: StyleSpecification, ground: OldGround): StyleS
     sources: { ...style.sources, ...Object.fromEntries(layers.map(({ id, source }) => [id, source])) },
     layers: [
       ...style.layers,
-      ...layers.map(({ id }) => ({
+      ...layers.map(({ id }): StyleSpecification["layers"][number] => ({
         id,
-        type: "raster" as const,
+        type: "raster",
         source: id,
         minzoom: fade.from,
-        paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], fade.from, 0, fade.to, 1] as never },
+        paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], fade.from, 0, fade.to, 1] },
       })),
     ],
   };

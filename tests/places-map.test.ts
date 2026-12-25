@@ -61,6 +61,13 @@ test("credits only what it shows", async () => {
   assert.deepEqual(texts(root), [styleCredit]);
 });
 
+// A style the app fails to give still leaves a map
+test("falls back on the bare address", async () => {
+  const mapStyle = () => Promise.reject(new Error("storage damaged"));
+  const { root } = await render(createElement(PlacesMap, { ...settings, mapStyle }));
+  assert.equal(find(root, "Map")[0].props.mapStyle, styleUrl);
+});
+
 // A style coming once the screen is closed is left alone
 test("waits for the style", async () => {
   let arrive: (style: MapStyle) => void = () => {};

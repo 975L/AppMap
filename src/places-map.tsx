@@ -2,7 +2,7 @@ import { Camera, Map } from "@maplibre/maplibre-react-native";
 import { type ComponentProps, type ReactNode, useEffect, useMemo, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-import { type MapStyle, styleCredit } from "./map-style.ts";
+import { type MapStyle, styleCredit, styleUrl } from "./map-style.ts";
 import type { Bounds } from "./mercator.ts";
 import { type Ground, oldMaps, withOldMap } from "./old-maps.ts";
 
@@ -37,11 +37,15 @@ export function PlacesMap({ bounds, label, mapStyle, look, still = false, map, r
 
   useEffect(() => {
     let current = true;
-    void mapStyle().then((read) => {
-      if (current) {
-        setStyle(read);
-      }
-    });
+
+    // A style the app fails to give leaves the bare address, never an empty screen
+    void mapStyle()
+      .catch(() => styleUrl)
+      .then((read) => {
+        if (current) {
+          setStyle(read);
+        }
+      });
 
     return () => {
       current = false;
