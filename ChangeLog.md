@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.2
+
+Codacy badges of the package
+
+- Codacy grade and coverage badges added to the README (25/12/2026)
+
 ## v1.0.1
 
 Badges of another package removed from the README
