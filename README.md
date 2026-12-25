@@ -3,8 +3,6 @@
 [![GitHub](https://img.shields.io/github/license/975L/AppMap)](https://github.com/975L/AppMap/blob/main/LICENSE)
 [![npm version](https://img.shields.io/npm/v/@c975l/app-map)](https://www.npmjs.com/package/@c975l/app-map)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/975L/AppMap/badge)](https://scorecard.dev/viewer/?uri=github.com/975L/AppMap)
-[![Codacy Grade](https://app.codacy.com/project/badge/Grade/0b5eb045d00f4944ba4d4cad66e3bbe4)](https://app.codacy.com/gh/975L/AppMap/dashboard)
-[![Codacy Coverage](https://app.codacy.com/project/badge/Coverage/0b5eb045d00f4944ba4d4cad66e3bbe4)](https://app.codacy.com/gh/975L/AppMap/dashboard)
 
 <p align="center"><img src="https://raw.githubusercontent.com/975L/AppMap/main/.github/images/AppMap.png" alt="AppMap" width="640"></p>
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1
+
+Badges of another package removed from the README
+
+- Codacy badges of AppFilm, shown here by mistake, removed from the README (25/12/2026)
+
 ## v1.0.0
 
 Maps shown by the c975L mobile apps
