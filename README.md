@@ -46,6 +46,14 @@ Then follow the full [installation](#installation) section below.
 - **Using it** — [the style](#the-style) · [a map of places](#a-map-of-places) · [old maps](#old-maps) · [the projection](#the-projection)
 - **Quality** — [tests](#tests) · [AI agent skills](#ai-agent-skills) · [development](#development) · [license](#license)
 
+> [!TIP]
+> If this package **helps you save development time**:
+>
+> - [**star** it on GitHub](https://github.com/975L/AppMap) — helps others find it
+> - [**open an issue**](https://github.com/975L/AppMap/issues/new) to share how you use it — genuinely useful feedback
+>
+> And if you'd like to support the work directly, the **Sponsor** button at the top of the GitHub page is there for that. Thank you!
+
 ---
 
 ## Modules
