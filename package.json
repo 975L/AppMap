@@ -1,6 +1,6 @@
 {
   "name": "@c975l/app-map",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Maps of the c975L mobile apps (Expo / React Native) on MapLibre: places framed on a free map naming them in the language of the app, and the old maps of France laid over it.",
   "keywords": [
     "expo",
