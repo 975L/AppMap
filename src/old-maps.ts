@@ -1,3 +1,11 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
 import type { StyleSpecification } from "@maplibre/maplibre-react-native";
 
 import { type Bounds, fromWorld, type Place, toWorld } from "./mercator.ts";

@@ -1,3 +1,11 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
 // The pictures of the map asked by the app, the path the next one comes as, and whether it never comes, as on Android without a network
 export const pictures: { asked: Record<string, unknown>[]; path: string; stuck: boolean } = { asked: [], path: "", stuck: false };
 

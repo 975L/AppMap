@@ -1,3 +1,11 @@
+/*
+ * (c) 2026: 975L <contact@975l.com>
+ * (c) 2026: Laurent Marquet <laurent.marquet@laposte.net>
+ *
+ * This source file is subject to the MIT license that is bundled
+ * with this source code in the file LICENSE.
+ */
+
 import type { StyleSpecification } from "@maplibre/maplibre-react-native";
 
 // The style the maps are drawn with, OpenFreeMap's, needing no key, and the credit its licence asks for
@@ -62,7 +70,7 @@ async function lastCopy(copy: StyleCopy | undefined, language: string): Promise<
   }
 }
 
-// Gives the app its "mapStyle": the style in the language spoken, read once, its last copy out of reach of the network, its bare address when there is none. Created once, by the app's own module
+// Gives the app its "mapStyle", created once by its own module: the style in the language spoken, read once, else its last copy, else its bare address
 export function createMapStyle({ language, copy }: Settings): () => Promise<MapStyle> {
   const known = new Map<string, StyleSpecification>();
 
